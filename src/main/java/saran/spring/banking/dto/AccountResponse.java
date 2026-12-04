@@ -12,7 +12,7 @@ public record AccountResponse(
         BigDecimal balance
 ) {
 
-    public static AccountResponse toAccountEntity(Account account) {
+    public static AccountResponse fromEntity(Account account) {
         return new AccountResponse(
                 account.getId(),
                 account.getAccountName(),

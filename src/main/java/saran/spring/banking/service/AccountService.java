@@ -10,52 +10,16 @@ import java.util.List;
 
 @Service
 //@RequiredArgsConstructor
-public class AccountService {
+public interface AccountService {
+    AccountResponse saveAccount(AccountRequest request);
 
-    private final AccountRepository accountRepository;
+    List<AccountResponse> getAll();
 
-    public AccountService(AccountRepository accountRepository) {
-        this.accountRepository = accountRepository;
-    }
+    AccountResponse getAccountById(Integer id);
 
-    public AccountResponse saveAccount(AccountRequest accountRequest) {
-        Account account = new Account();
-        account.setAccountName(accountRequest.accountName());
-        account.setBalance(accountRequest.balance());
+    AccountResponse updatedAccount(Integer id, AccountRequest request);
 
-        return AccountResponse.toAccountEntity(accountRepository.save(account));
-    }
-
-    public List<AccountResponse> getAll() {
-        return accountRepository.findAll()
-                .stream()
-                .map(AccountResponse::toAccountEntity)
-                .toList();
-    }
-
-    public AccountResponse getAccountById(Integer id) {
-        return AccountResponse.toAccountEntity(findAccountOrThrow(id));
-    }
-
-    public AccountResponse updatedAccount(Integer id, AccountRequest accountRequest) {
-        Account exitedAaccount = findAccountOrThrow(id);
-        exitedAaccount.setAccountName(accountRequest.accountName());
-        exitedAaccount.setBalance(accountRequest.balance());
-
-        return AccountResponse.toAccountEntity(accountRepository.save(exitedAaccount));
-    }
-
-    public String deletedAccount(Integer id) {
-        Account exitedAccount = findAccountOrThrow(id);
-
-        accountRepository.delete(exitedAccount);
-        return "Deleted success";
-    }
-
-    private Account findAccountOrThrow(Integer id) {
-        return accountRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Account not found with id: " + id));
-    }
+    void deletedAccount(Integer id);
 
 }
 
