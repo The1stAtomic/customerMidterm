@@ -3,6 +3,8 @@ package saran.spring.banking.service;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import saran.spring.banking.dto.AccountRequest;
+import saran.spring.banking.dto.AccountResponse;
 import saran.spring.banking.entity.Account;
 import saran.spring.banking.repository.AccountRepository;
 
@@ -19,32 +21,44 @@ public class AccountService {
         this.accountRepository = accountRepository;
     }
 
-    public Account saveAccount(Account account) {
-        return accountRepository.save(account);
+    public AccountResponse saveAccount(AccountRequest accountRequest) {
+        Account account = new Account();
+        account.setAccountName(accountRequest.accountName());
+        account.setBalance(accountRequest.balance());
+
+        return AccountResponse.toAccountEntity(accountRepository.save(account));
     }
 
-    public List<Account> getAll() {
-        return accountRepository.findAll();
+    public List<AccountResponse> getAll() {
+        return accountRepository.findAll()
+                .stream()
+                .map(AccountResponse::toAccountEntity)
+                .toList();
     }
 
-    public Optional<Account> getAccountById(Integer id) {
-        return accountRepository.findById(id);
+    public AccountResponse getAccountById(Integer id) {
+        return AccountResponse.toAccountEntity(findAccountOrThrow(id));
     }
 
-    public Account updatedAccount(Integer id, Account account) {
-        Account exitedAaccount = accountRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        exitedAaccount.setAccountName(account.getAccountName());
-        exitedAaccount.setBalance(account.getBalance());
+    public AccountResponse updatedAccount(Integer id, AccountRequest accountRequest) {
+        Account exitedAaccount =findAccountOrThrow(id);
+        exitedAaccount.setAccountName(accountRequest.accountName());
+        exitedAaccount.setBalance(accountRequest.balance());
 
-        return accountRepository.save(exitedAaccount);
+        return AccountResponse.toAccountEntity(accountRepository.save(exitedAaccount));
     }
 
     public String deletedAccount(Integer id) {
-        Account exitedAccount = accountRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        Account exitedAccount = findAccountOrThrow(id);
 
         accountRepository.delete(exitedAccount);
         return "Deleted success";
+    }
+
+
+    private Account findAccountOrThrow(Integer id) {
+        return accountRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Account not found with id: " + id));
     }
 
 

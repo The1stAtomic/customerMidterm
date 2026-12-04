@@ -1,6 +1,8 @@
 package saran.spring.banking.contorller;
 
 import org.springframework.web.bind.annotation.*;
+import saran.spring.banking.dto.AccountRequest;
+import saran.spring.banking.dto.AccountResponse;
 import saran.spring.banking.entity.Account;
 import saran.spring.banking.service.AccountService;
 
@@ -18,22 +20,22 @@ public class AccountController {
     }
 
     @PostMapping
-    public Account crateAccount(@RequestBody Account account) {
-        return accountService.saveAccount(account);
+    public AccountResponse crateAccount(@RequestBody AccountRequest accountRequest) {
+        return accountService.saveAccount(accountRequest);
     }
 
     @GetMapping
-    public List<Account> getAll() {
+    public List<AccountResponse> getAll() {
         return accountService.getAll();
     }
 
     @GetMapping("/{id}")
-    public Optional<Account> findById(@PathVariable Integer id) {
+    public AccountResponse findById(@PathVariable Integer id) {
         return accountService.getAccountById(id);
     }
 
     @PutMapping("/{id}")
-    public Account updatedAccount(@PathVariable Integer id, @RequestBody Account account){
+    public AccountResponse updatedAccount(@PathVariable Integer id, @RequestBody AccountRequest account){
        return accountService.updatedAccount(id, account);
     }
 
@@ -42,5 +44,8 @@ public class AccountController {
         accountService.deletedAccount(id);
         return "Deleted success";
     }
+
+
+
 
 }
