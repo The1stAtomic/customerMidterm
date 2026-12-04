@@ -1,15 +1,12 @@
 package saran.spring.banking.service;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 import saran.spring.banking.dto.AccountRequest;
 import saran.spring.banking.dto.AccountResponse;
 import saran.spring.banking.entity.Account;
 import saran.spring.banking.repository.AccountRepository;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 //@RequiredArgsConstructor
@@ -41,7 +38,7 @@ public class AccountService {
     }
 
     public AccountResponse updatedAccount(Integer id, AccountRequest accountRequest) {
-        Account exitedAaccount =findAccountOrThrow(id);
+        Account exitedAaccount = findAccountOrThrow(id);
         exitedAaccount.setAccountName(accountRequest.accountName());
         exitedAaccount.setBalance(accountRequest.balance());
 
@@ -55,12 +52,10 @@ public class AccountService {
         return "Deleted success";
     }
 
-
     private Account findAccountOrThrow(Integer id) {
         return accountRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Account not found with id: " + id));
     }
-
 
 }
 
