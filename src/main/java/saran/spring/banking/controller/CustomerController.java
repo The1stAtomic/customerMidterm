@@ -25,17 +25,17 @@ public class CustomerController {
     }
 
     @GetMapping("/{id}")
-    public  CustomerResponse getCustomer(@PathVariable Long id) {
-        return  customerService.getCustomerById(id);
+    public CustomerResponse getCustomer(@PathVariable Long id) {
+        return customerService.getCustomerById(id);
     }
 
     @PutMapping("/{id}")
     public CustomerResponse updateCustomer(@PathVariable Long id, @RequestBody CustomerRequest customerRequest) {
-        return  customerService.updateCustomer(id, customerRequest);
+        return customerService.updateCustomer(id, customerRequest);
     }
 
     @DeleteMapping("/{id}")
-    public  String deleteCustomer(@PathVariable Long id) {
+    public String deleteCustomer(@PathVariable Long id) {
         customerService.deleteCustomer(id);
         return "Deleted successfully";
     }

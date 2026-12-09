@@ -41,7 +41,7 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public CustomerResponse getCustomerById(Long id) {
-        return  CustomerResponse.fromCustomer(findCustomerOrThrow(id));
+        return CustomerResponse.fromCustomer(findCustomerOrThrow(id));
     }
 
     @Override
@@ -55,17 +55,17 @@ public class CustomerServiceImpl implements CustomerService {
         existingCustomer.setAddress(customerRequest.address());
         existingCustomer.setNationalId(customerRequest.nationalId());
 
-        return  CustomerResponse.fromCustomer(this.customerRepository.save(existingCustomer));
+        return CustomerResponse.fromCustomer(this.customerRepository.save(existingCustomer));
     }
 
     @Override
-    public  void deleteCustomer(Long id) {
+    public void deleteCustomer(Long id) {
         customerRepository.delete(findCustomerOrThrow(id));
     }
 
     private Customer findCustomerOrThrow(Long id) {
         return customerRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "Customer not found with id: " + id));
+                        HttpStatus.NOT_FOUND, "Customer not found with id: " + id));
     }
 }

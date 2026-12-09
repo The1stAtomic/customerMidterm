@@ -15,7 +15,7 @@ public record CustomerResponse(
         String nationalId
 ) {
     public static CustomerResponse fromCustomer(Customer customer) {
-        return  new CustomerResponse(
+        return new CustomerResponse(
                 customer.getId(),
                 customer.getFirstName(),
                 customer.getLastName(),
