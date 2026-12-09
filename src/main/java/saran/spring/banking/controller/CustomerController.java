@@ -1,4 +1,4 @@
-package saran.spring.banking.contorller;
+package saran.spring.banking.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;

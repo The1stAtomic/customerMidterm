@@ -1,13 +1,11 @@
-package saran.spring.banking.contorller;
+package saran.spring.banking.controller;
 
 import org.springframework.web.bind.annotation.*;
 import saran.spring.banking.dto.AccountRequest;
 import saran.spring.banking.dto.AccountResponse;
-import saran.spring.banking.entity.Account;
 import saran.spring.banking.service.AccountService;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/accounts")
